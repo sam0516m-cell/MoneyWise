@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#176da8">
+  <title>MoneyWise — Pocket Money & Savings Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#overview" aria-label="MoneyWise home">
+        <span class="brand-mark"><span data-currency-symbol>₹</span></span>
+        <span><strong>MoneyWise</strong><small>STUDENT EDITION</small></span>
+      </a>
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="nav-list" aria-label="Main navigation">
+        <a class="nav-link active" href="#overview" data-nav="overview"><span>▦</span> Overview</a>
+        <a class="nav-link" href="#transactions" data-nav="transactions"><span>⇄</span> Transactions</a>
+        <a class="nav-link" href="#savings" data-nav="savings"><span>◎</span> Savings goals</a>
+        <a class="nav-link" href="#budget" data-nav="budget"><span>▤</span> Monthly budget</a>
+        <a class="nav-link" href="#insights" data-nav="insights"><span>✦</span> Smart insights</a>
+        <a class="nav-link" href="#reports" data-nav="reports"><span>⇩</span> Reports</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="privacy-note"><span class="privacy-dot"></span><div><strong>Your data stays yours</strong><small>Saved in this browser only.</small></div></div>
+        <a class="nav-link" href="#settings" data-nav="settings"><span>⚙</span> Settings</a>
+        <div class="sidebar-foot">MoneyWise · IAIB 2026</div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div><p class="eyebrow" id="todayLabel">YOUR MONEY, MADE CLEAR</p><h1 id="pageTitle">Overview</h1></div>
+        <div class="topbar-actions"><button class="profile-chip" id="profileChip" type="button" title="Edit your profile"><span class="profile-avatar" id="profileAvatar">M</span><span class="profile-chip-text"><small>WELCOME</small><strong id="profileDisplayName">MoneyWise User</strong></span><span class="profile-chevron">▾</span></button><button class="button button-soft" id="tutorialBtn" type="button">? How to use</button><button class="button button-primary" id="quickAddBtn">＋ Add transaction</button></div>
+      </header>
+
+      <section class="page-section" id="overview">
+        <div class="welcome-row">
+          <div><h2 id="welcomeHeading">Welcome to MoneyWise!</h2><p>See what came in, what went out, and what you're working towards.</p></div>
+          <span class="date-chip" id="dateChip"></span>
+        </div>
+        <div class="stat-grid">
+          <article class="stat-card"><div class="stat-top"><span>Total received</span><span class="stat-icon income-icon">↗</span></div><strong id="totalIncome"><span data-currency-symbol>₹</span>0</strong><small class="muted">All recorded income</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Total spent</span><span class="stat-icon expense-icon">↘</span></div><strong id="totalExpense"><span data-currency-symbol>₹</span>0</strong><small class="muted">All recorded expenses</small></article>
+          <article class="stat-card balance-card"><div class="stat-top"><span>Current balance</span><span class="stat-icon balance-icon"><span data-currency-symbol>₹</span></span></div><strong id="balance"><span data-currency-symbol>₹</span>0</strong><small>Income minus expenses</small></article>
+        </div>
+
+        <div class="content-grid">
+          <article class="panel chart-panel">
+            <div class="panel-heading"><div><p class="eyebrow">WHERE IT GOES</p><h3>Spending by category</h3></div><span class="mini-label">All time</span></div>
+            <div class="chart-layout"><div class="donut" id="categoryDonut"><div><strong id="donutTotal"><span data-currency-symbol>₹</span>0</strong><small>spent</small></div></div><div class="legend" id="categoryLegend"><p class="empty-note">Add expenses to see your chart.</p></div></div>
+          </article>
+          <article class="panel goal-panel">
+            <div class="panel-heading"><div><p class="eyebrow">YOUR NEXT MILESTONE</p><h3>Savings goal</h3></div><a href="#savings" class="text-link">Manage ↗</a></div>
+            <p class="goal-name" id="overviewGoalName">My savings goal</p>
+            <div class="goal-amounts"><strong id="overviewGoalSaved"><span data-currency-symbol>₹</span>0</strong><span id="overviewGoalTarget">of <span data-currency-symbol>₹</span>0</span></div>
+            <div class="progress-track"><div class="progress-fill" id="overviewGoalBar"></div></div>
+            <div class="progress-meta"><span id="overviewGoalPercent">0% complete</span><span id="overviewGoalDate">No deadline</span></div>
+            <div class="goal-tip" id="overviewGoalTip">Set a target and date to create your savings plan.</div>
+          </article>
+        </div>
+
+        <div class="content-grid lower-grid">
+          <article class="panel">
+            <div class="panel-heading"><div><p class="eyebrow">LATEST ACTIVITY</p><h3>Recent transactions</h3></div><a href="#transactions" class="text-link">View all ↗</a></div>
+            <div id="recentTransactions" class="transaction-list"><p class="empty-note">No transactions yet. Add your first entry.</p></div>
+          </article>
+          <article class="panel alerts-panel">
+            <div class="panel-heading"><div><p class="eyebrow">A LITTLE GUIDANCE</p><h3>Smart alerts</h3></div><span class="sparkle">✦</span></div>
+            <div id="dashboardAlerts" class="alert-list"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="page-section" id="transactions">
+        <div class="section-intro"><div><p class="eyebrow">MONEY IN, MONEY OUT</p><h2>Transactions</h2><p>Keep a clear record of your pocket money and spending.</p></div><button class="button button-primary" id="addFromTransactions">＋ Add entry</button></div>
+        <article class="panel">
+          <div class="filter-row">
+            <input id="searchInput" type="search" placeholder="Search notes or categories…" aria-label="Search transactions">
+            <select id="categoryFilter" aria-label="Filter by category"><option value="">All categories</option></select>
+            <label class="date-filter">From <input id="fromDate" type="date" aria-label="Start date"></label>
+            <label class="date-filter">To <input id="toDate" type="date" aria-label="End date"></label>
+            <button class="button button-soft" id="clearFilters">Clear</button>
+          </div>
+          <div class="table-wrap"><table><thead><tr><th>Date</th><th>Details</th><th>Category</th><th>Type</th><th class="align-right">Amount</th><th>Actions</th></tr></thead><tbody id="transactionRows"><tr><td colspan="6" class="empty-cell">No transactions to show.</td></tr></tbody></table></div>
+          <div class="table-footer"><span id="transactionCount">0 entries</span><span>Newest entries appear first</span></div>
+        </article>
+      </section>
+
+      <section class="page-section" id="savings">
+        <div class="section-intro"><div><p class="eyebrow">PLAN FOR SOMETHING IMPORTANT</p><h2>Savings goals</h2><p>Choose a target amount and a date to work towards.</p></div></div>
+        <div class="content-grid">
+          <article class="panel">
+            <div class="panel-heading"><div><p class="eyebrow">YOUR GOAL</p><h3>Goal settings</h3></div><span class="stat-icon balance-icon">◎</span></div>
+            <form id="goalForm" class="form-grid">
+              <label class="field full">What are you saving for?<input id="goalName" maxlength="45" required placeholder="e.g. Headphones"></label>
+              <label class="field"><span class="field-label">Target amount (<span data-currency-symbol>₹</span>)</span><input id="goalTarget" type="number" min="1" step="0.01" required placeholder="2000"></label>
+              <label class="field">Target date<input id="goalDate" type="date" required></label>
+              <div class="full"><button class="button button-primary" type="submit">Save savings goal</button></div>
+            </form>
+          </article>
+          <article class="panel goal-detail">
+            <p class="eyebrow">YOUR PROGRESS</p><h3 id="goalDetailName">My savings goal</h3>
+            <div class="big-progress"><strong id="goalDetailPercent">0%</strong><span>completed</span></div>
+            <div class="progress-track tall"><div class="progress-fill" id="goalDetailBar"></div></div>
+            <div class="goal-amounts"><strong id="goalDetailSaved"><span data-currency-symbol>₹</span>0</strong><span id="goalDetailTarget">of <span data-currency-symbol>₹</span>0</span></div>
+            <div class="goal-facts"><div><small>Still needed</small><strong id="goalRemaining"><span data-currency-symbol>₹</span>0</strong></div><div><small>Days remaining</small><strong id="goalDays">—</strong></div><div><small>Daily saving pace</small><strong id="dailyNeeded">—</strong></div></div>
+            <p class="muted small" id="goalStatus">Your balance is used as an estimate of your available savings.</p>
+          </article>
+        </div>
+        <article class="panel milestone-panel"><div class="panel-heading"><div><p class="eyebrow">SMALL WINS ADD UP</p><h3>Savings milestones</h3></div></div><div id="milestones" class="milestone-grid"></div></article>
+      </section>
+
+      <section class="page-section" id="budget">
+        <div class="section-intro"><div><p class="eyebrow">SPEND WITH A PLAN</p><h2>Monthly budget</h2><p>Set a monthly limit and keep an eye on your spending.</p></div></div>
+        <div class="content-grid">
+          <article class="panel"><p class="eyebrow">BUDGET SETTINGS</p><h3>Your monthly limit</h3><form id="budgetForm" class="form-grid"><label class="field full"><span class="field-label">Budget amount (<span data-currency-symbol>₹</span>)</span><input id="budgetAmount" type="number" min="1" step="0.01" required placeholder="1500"></label><div class="full"><button class="button button-primary" type="submit">Save monthly budget</button></div></form></article>
+          <article class="panel budget-display"><p class="eyebrow">THIS MONTH</p><h3 id="budgetMonth">Monthly overview</h3><strong class="budget-spent" id="budgetSpent"><span data-currency-symbol>₹</span>0</strong><span class="muted">spent this month</span><div class="progress-track tall"><div class="progress-fill" id="budgetBar"></div></div><div class="progress-meta"><span id="budgetUsed">Set a budget to begin</span><strong id="budgetLeft">—</strong></div><p id="budgetMessage" class="goal-tip">Your budget progress will appear here.</p></article>
+        </div>
+      </section>
+
+      <section class="page-section" id="insights">
+        <div class="section-intro"><div><p class="eyebrow">LEARN FROM YOUR HABITS</p><h2>Smart insights</h2><p>Practical suggestions based on the transactions saved in this browser.</p></div></div>
+        <article class="panel"><div class="panel-heading"><div><p class="eyebrow">MONEY COACH</p><h3>Your personal money check-in</h3></div><span class="coach-icon">✦</span></div><div id="coachMessages" class="coach-list"></div><p class="muted small">Offline insights are calculated from your saved records. Suggestions are educational, not guarantees or professional financial advice.</p></article>
+        <article class="panel ai-assistant-panel">
+          <div class="panel-heading"><div><p class="eyebrow">MONEYWISE INTELLIGENCE</p><h3>Ask your Money Coach</h3><p class="muted small">Ask about your balance, spending, budget or savings goal.</p></div><span class="coach-icon">✧</span></div>
+          <div class="assistant-toolbar"><span id="assistantModeBadge" class="assistant-mode">● Offline mode · ready</span><button type="button" class="button button-soft button-small" id="assistantSettingsToggle">Cloud AI settings</button></div>
+          <div class="assistant-settings" id="assistantSettings" hidden>
+            <p class="muted small">Optional: connect an OpenAI-compatible chat endpoint. Your API key is kept only in this page's memory and is not saved in LocalStorage. Browser providers must allow requests from this page (CORS).</p>
+            <label class="field">API base URL<input id="aiBaseUrl" type="url" placeholder="https://your-provider.example/v1"></label>
+            <label class="field">Model name<input id="aiModel" type="text" placeholder="Enter the model name"></label>
+            <label class="field">API key (session only)<input id="aiApiKey" type="password" autocomplete="off" placeholder="Paste API key for this session"></label>
+            <label class="assistant-check"><input id="aiCloudEnabled" type="checkbox"> Use optional cloud AI when available</label>
+            <p class="muted small">Only a compact summary (totals, category totals, goal and budget) is sent—not transaction notes or the full transaction list. Do not use a key you cannot safely manage. A local server-side proxy is safer for a public deployment.</p>
+          </div>
+          <div class="assistant-suggestions"><button type="button" class="assistant-prompt" data-prompt="Where is most of my spending going?">Where is my money going?</button><button type="button" class="assistant-prompt" data-prompt="How much should I save each day for my goal?">Daily savings target</button><button type="button" class="assistant-prompt" data-prompt="Can I afford my goal based on my current balance?">Check my goal</button></div>
+          <div id="assistantChat" class="assistant-chat" aria-live="polite"><div class="assistant-bubble assistant-bot"><strong>Money Coach</strong><p>Hi! I can analyse the records saved in this browser. Try asking where your money goes or how to reach your savings goal.</p></div></div>
+          <form id="assistantForm" class="assistant-input-row"><input id="assistantQuestion" type="text" maxlength="400" placeholder="Ask Money Coach a question…" aria-label="Ask Money Coach" required><button class="button button-primary" type="submit">Ask</button></form>
+          <p class="muted small" id="assistantPrivacyNote">Offline mode keeps your financial data on this device.</p>
+        </article>
+        <article class="panel"><div class="panel-heading"><div><p class="eyebrow">NO-SPEND CHALLENGE</p><h3>Your no-spend streak</h3></div><span class="stat-icon income-icon">⚡</span></div><div class="streak-display"><strong id="streakNumber">0</strong><span>days</span><p id="streakMessage">Add transactions to start tracking your streak.</p></div><div id="streakCalendar" class="streak-calendar"></div><p class="muted small">A no-spend day means there are no expense entries for that calendar day. The streak counts backwards from today.</p></article>
+      </section>
+
+      <section class="page-section" id="reports">
+        <div class="section-intro"><div><p class="eyebrow">YOUR RECORDS, YOUR WAY</p><h2>Reports & exports</h2><p>Download a spreadsheet-friendly copy of your records.</p></div></div>
+        <article class="panel report-panel"><div class="report-icon">⇩</div><div><h3>Export transactions as CSV</h3><p class="muted">Includes date, type, category, amount and note. Open the file in LibreOffice Calc or Excel.</p><button class="button button-primary" id="exportCsv">Download CSV report</button></div></article>
+        <article class="panel"><h3>Report summary</h3><div class="report-stats"><div><small>Total entries</small><strong id="reportCount">0</strong></div><div><small>Total received</small><strong id="reportIncome"><span data-currency-symbol>₹</span>0</strong></div><div><small>Total spent</small><strong id="reportExpense"><span data-currency-symbol>₹</span>0</strong></div><div><small>Current balance</small><strong id="reportBalance"><span data-currency-symbol>₹</span>0</strong></div></div></article>
+      </section>
+
+      <section class="page-section" id="settings">
+        <div class="section-intro"><div><p class="eyebrow">PREFERENCES & DATA</p><h2>Settings</h2><p>Manage your local MoneyWise data.</p></div></div>
+        <article class="panel settings-panel profile-settings"><div class="panel-heading"><div><p class="eyebrow">YOUR WINDOWS PROFILE</p><h3>Personalise your account</h3></div><span class="profile-avatar large" id="settingsAvatar">M</span></div><p class="muted">Choose the name that appears in your MoneyWise welcome area. This is a local display profile, not an online account.</p><form id="profileForm" class="profile-form"><label class="field">Display name<input id="profileNameInput" type="text" maxlength="28" autocomplete="nickname" placeholder="Enter your name" required></label><button class="button button-primary" type="submit">Save profile name</button></form></article>
+        <article class="panel settings-panel currency-settings"><div class="panel-heading"><div><p class="eyebrow">REGIONAL PREFERENCES</p><h3>Currency</h3></div><span class="stat-icon balance-icon" id="currencyPreview">₹</span></div><p class="muted">Choose the currency used to label amounts throughout MoneyWise. Existing numbers stay the same; this setting does not perform exchange-rate conversion.</p><label class="field">Display currency<select id="currencySelect"><option value="INR">Indian Rupee (INR · ₹)</option><option value="USD">US Dollar (USD · $)</option><option value="EUR">Euro (EUR · €)</option><option value="GBP">British Pound (GBP · £)</option><option value="CAD">Canadian Dollar (CAD · $)</option><option value="AUD">Australian Dollar (AUD · $)</option><option value="SGD">Singapore Dollar (SGD · $)</option><option value="AED">UAE Dirham (AED)</option><option value="JPY">Japanese Yen (JPY · ¥)</option></select></label></article>
+        <article class="panel settings-panel theme-settings"><div class="panel-heading"><div><p class="eyebrow">APPEARANCE</p><h3>Dark Blue Aero mode</h3></div><span class="theme-preview" aria-hidden="true">◐</span></div><p class="muted">Switch between the classic light Aero glass and a deep navy glass theme. Your choice is saved on this browser.</p><button class="button button-primary" id="darkModeToggle" type="button" aria-pressed="false">Enable dark mode</button></article>
+        <article class="panel settings-panel"><h3>Sample data</h3><p class="muted">Load clearly fictional example transactions to explore the dashboard. This replaces the current entries and goal.</p><button class="button button-soft" id="loadDemo">Load fictional demo data</button></article>
+        <article class="panel settings-panel"><h3>Clear local data</h3><p class="muted">Delete all transactions, goal and budget saved by MoneyWise in this browser. This cannot be undone.</p><button class="button button-danger" id="clearData">Clear all MoneyWise data</button></article>
+        <article class="panel settings-panel"><h3>Privacy</h3><p class="muted">MoneyWise stores data in your browser's LocalStorage. It does not send your transactions to a server. Clearing browser site data or using a different browser/device may remove or hide these records.</p></article>
+      </section>
+      <footer class="app-footer">MoneyWise · Built for student financial awareness · Sample data only</footer>
+    </main>
+  </div>
+
+  <dialog id="transactionDialog" class="modal">
+    <form id="transactionForm" method="dialog">
+      <div class="modal-heading"><div><p class="eyebrow">RECORD YOUR MONEY</p><h2 id="dialogTitle">Add transaction</h2></div><button type="button" class="icon-button" id="closeDialog" aria-label="Close">×</button></div>
+      <input type="hidden" id="entryId">
+      <div class="form-grid">
+        <label class="field full">Date<input id="entryDate" type="date" required></label>
+        <fieldset class="field full type-picker"><legend>Money in or out?</legend><label><input type="radio" name="entryType" value="income" checked> <span class="type-choice income-choice">↗ Money received</span></label><label><input type="radio" name="entryType" value="expense"> <span class="type-choice expense-choice">↘ Money spent</span></label></fieldset>
+        <label class="field full">Category<input id="entryCategory" type="text" maxlength="40" required placeholder="e.g. Food, Gaming, Travel" autocomplete="off"></label>
+        <label class="field full"><span class="field-label">Amount (<span data-currency-symbol>₹</span>)</span><input id="entryAmount" type="number" min="0.01" step="0.01" required placeholder="e.g. 100"></label>
+        <label class="field full">Note <span class="muted">(optional)</span><input id="entryNote" maxlength="100" placeholder="e.g. Lunch with friends"></label>
+      </div>
+      <p class="form-error" id="formError" role="alert"></p>
+      <div class="modal-actions"><button type="button" class="button button-soft" id="cancelDialog">Cancel</button><button type="submit" class="button button-primary">Save transaction</button></div>
+    </form>
+  </dialog>
+  <dialog id="tutorialDialog" class="modal tutorial-modal" aria-labelledby="tutorialTitle">
+    <div class="tutorial-content">
+      <div class="modal-heading"><div><p class="eyebrow">WELCOME TO MONEYWISE</p><h2 id="tutorialTitle">Your quick-start guide</h2></div><button type="button" class="icon-button" id="tutorialClose" aria-label="Close tutorial">×</button></div>
+      <div class="tutorial-progress"><span id="tutorialStepLabel">Step 1 of 5</span><div class="progress-track"><div class="progress-fill" id="tutorialProgressBar" style="width:20%"></div></div></div>
+      <div class="tutorial-illustration" id="tutorialIcon" aria-hidden="true">👋</div>
+      <h3 id="tutorialStepTitle">Welcome aboard!</h3>
+      <p id="tutorialStepText" class="tutorial-copy"></p>
+      <ul id="tutorialStepList" class="tutorial-list"></ul>
+      <div class="tutorial-actions"><button type="button" class="button button-soft" id="tutorialSkip">Skip tutorial</button><div><button type="button" class="button button-soft" id="tutorialBack" disabled>Back</button> <button type="button" class="button button-primary" id="tutorialNext">Next</button></div></div>
+    </div>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
