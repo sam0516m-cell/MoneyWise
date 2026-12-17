@@ -1,97 +1,185 @@
-# MoneyWise — Pocket Money & Savings Tracker
+# MoneyWise — Pocket Money and Savings Tracker
 
-MoneyWise is a responsive, browser-based finance tracker designed for students to record pocket money, understand expenses, and plan savings goals. The interface uses a Windows 7 Aero-inspired blue glass theme, with a customisable local display profile.
+**IAIB 2026 Project**
 
-## Features
-- **First-time tutorial:** A five-step welcome guide opens on first launch and can be reopened with the “How to use” button.
-- **Customisable profile:** Set a display name and matching initial avatar in Settings; the name is stored locally.
-- **Windows 7 Aero-inspired design:** Glossy blue gradients, glass-like panels, classic-style controls and responsive layout.
+MoneyWise is a student-friendly pocket money and savings tracker designed to help students manage their money, understand their spending habits, and achieve savings goals.
 
-### Six mandatory features
-- **F1 Add an entry:** Record income and expenses with required-field, amount and date validation.
-- **F2 Saved history:** Transactions are saved in browser LocalStorage and shown newest first.
-- **F3 Edit and delete:** Correct or remove a transaction; dashboard figures recalculate immediately.
-- **F4 Filter and search:** Search notes/categories and filter by category and date range.
-- **F5 Goal and dashboard:** Income, expenses, balance, category chart, goal deadline and progress bar.
-- **F6 Smart alerts:** Daily savings pace and category spending share update from recorded entries.
+## 1. Problem Statement
 
-### Five bonus features
-- **B1 Monthly budget:** Set a monthly spending limit and see remaining/over-budget status.
-- **B2 No-spend streak:** Count consecutive calendar days without a recorded expense.
-- **B3 Savings milestones:** Unlock visual badges for balance and goal progress.
-- **B4 Money Coach:** Personalised, transparent suggestions based on the user's balance, spending categories, savings goal and deadline. It suggests practical next steps such as a category limit and a daily savings pace; it is rule-based rather than a generative AI service.
-- **B5 CSV reports:** Export transactions to a spreadsheet-friendly CSV file.
+Students often receive pocket money but may find it difficult to track how much they receive, how much they spend, and how much they save.
 
-## Run locally
+MoneyWise addresses this problem through a simple dashboard that records income and expenses, categorises spending, tracks savings goals, and provides useful financial insights.
+
+## 2. Key Features
+
+MoneyWise implements the six mandatory project features:
+
+### F1 — Add Transactions
+- Record income and expenses.
+- Enter date, category, amount, and an optional note.
+- Validate transaction information.
+- Prevent invalid or negative amounts.
+
+### F2 — Transaction History
+- View previously recorded transactions.
+- Display the newest transactions first.
+- Save data using browser LocalStorage.
+- Retain records after refreshing or reopening the website in the same browser.
+
+### F3 — Edit and Delete Transactions
+- Edit existing transactions.
+- Delete unwanted transactions.
+- Automatically recalculate balances, charts, and savings progress.
+
+### F4 — Search and Filter
+- Search transaction records.
+- Filter transactions by category and date.
+
+### F5 — Dashboard and Savings Goals
+- Display total income.
+- Display total expenses.
+- Calculate the current balance.
+- Visualise category-wise spending.
+- Set a savings target and deadline.
+- Display savings progress.
+
+### F6 — Smart Alerts
+- Show useful financial alerts.
+- Calculate the daily savings amount needed to reach a goal.
+- Display spending-related insights.
+
+## 3. Additional Features
+
+MoneyWise also includes additional features to make money management more engaging:
+
+- Monthly budget tracking.
+- No-spend streak tracking.
+- Savings milestones and achievements.
+- Rule-based Money Coach.
+- CSV transaction export.
+- Demo data for testing.
+
+## 4. Example User Scenario
+
+Consider a student named Kabir who wants to save ₹2,000 to buy headphones by 31 January.
+
+Kabir can:
+1. Add his pocket money as income.
+2. Record expenses such as food, travel, and books.
+3. Set ₹2,000 as his savings goal.
+4. Select 31 January as the target date.
+5. Monitor his progress on the dashboard.
+6. Check the daily savings amount suggested by MoneyWise.
+
+This helps Kabir understand his spending and plan his savings.
+
+## 5. Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| HTML5 | Website structure |
+| CSS3 | Styling and responsive design |
+| JavaScript | Application functionality |
+| LocalStorage | Saving transaction data |
+| Chart.js (if included in the project) | Spending visualisation |
+| GitHub | Source code hosting |
+| GitHub Pages | Website deployment |
+
+## 6. How to Run the Project
+
+### Option A — Open Directly
 
 1. Download or clone this repository.
-2. Open a terminal in the project folder.
-3. Run `python3 -m http.server 8000`.
-4. Visit `http://localhost:8000` in a browser.
+2. Open the project folder.
+3. Open `index.html` in a modern web browser.
 
-You can also open `index.html` directly, but using a local server is recommended.
+### Option B — Run Using Python
 
-## Demonstration scenario
+If Python is installed, open a terminal inside the project folder and run:
 
-The Settings page loads a fictional student profile named **Kabir**. The sample includes pocket money, a gift, and expenses such as snacks, travel, books and entertainment. Kabir's goal is to save **₹2,000 for headphones by 31 January 2027**. MoneyWise calculates his current balance, category spending shares, remaining goal amount and suggested daily savings pace from those sample records. Loading the sample replaces the current transactions, goal, budget and display name in this browser; it does not affect other browsers or devices.
+```bash
+python3 -m http.server 8000
+```
 
-## Data and privacy
+Then open:
 
-- No login or backend server is required.
-- Transactions, goal, budget and display profile name are stored in this browser's LocalStorage.
-- Data is local to the browser/device. It does not automatically sync between devices.
-- Do not enter real sensitive financial or personal information for the project demonstration.
-- The Settings page includes fictional demo data and a clear-data option.
+```text
+http://localhost:8000
+```
 
-## Technologies and tools
+## 7. GitHub Pages Deployment
 
-- HTML5
-- CSS3
-- Vanilla JavaScript (no external JavaScript libraries)
-- Browser LocalStorage
-- SVG-like CSS conic-gradient for the category chart
-- Git and GitHub (for version control and repository hosting)
-- GitHub Pages (for static hosting)
-- AI assistance: OpenAI ChatGPT (GPT-6) for planning, code generation and troubleshooting, if used in the submitted build.
+1. Create a public GitHub repository.
+2. Upload `index.html`, `style.css`, `script.js`, and other required project files.
+3. Open the repository's **Settings**.
+4. Select **Pages**.
+5. Choose **Deploy from a branch**.
+6. Select the `main` branch and `/ (root)` folder.
+7. Save the settings.
+8. Open the generated website link.
 
-If additional tools, libraries, app builders or AI systems are used, list them here and in the submission form.
+## 8. Data Storage and Privacy
 
-## Screenshots
+- MoneyWise uses browser LocalStorage to store transaction information.
+- No account or login is required.
+- The project does not require a backend server.
+- Data is stored locally in the browser and does not automatically synchronise between devices.
+- Clearing browser storage may remove saved transaction records.
+- Demo information is fictional.
 
-Add screenshots of the running application to `assets/screenshots/` and embed them here, for example:
+## 9. Testing Checklist
 
-`![MoneyWise dashboard](assets/screenshots/dashboard.png)`
+- [ ] Add an income transaction.
+- [ ] Add an expense transaction.
+- [ ] Check transaction validation.
+- [ ] Refresh the page and check saved records.
+- [ ] Edit a transaction.
+- [ ] Delete a transaction.
+- [ ] Search and filter transactions.
+- [ ] Check dashboard calculations.
+- [ ] Set a savings goal.
+- [ ] Check savings progress and alerts.
+- [ ] Test the website on a mobile phone.
+- [ ] Test the deployed website in an incognito window.
 
-## Important calculation notes
+## 10. Project Objectives
 
-- Current balance = total income minus total expenses.
-- Savings progress uses a non-negative current balance as an estimate of available savings; it is not a separate bank account.
-- Daily savings required = remaining goal amount divided by days remaining.
-- Category share = category expense total divided by all recorded expenses.
-- The no-spend streak counts backwards from today and treats a date with no expense record as a no-spend day.
-- “This month” means the current calendar month.
+MoneyWise aims to:
 
-## Project limitations
+- Encourage responsible money management.
+- Help students understand income and expenses.
+- Improve savings habits.
+- Make financial tracking simple and accessible.
+- Introduce students to basic financial literacy.
 
-LocalStorage can be cleared by browser settings and is not a cloud backup. The Money Coach is a simple rule-based helper, not a generative AI financial adviser. This application is an educational project, not a banking service.
+## 11. Future Improvements
 
-## MoneyWise Intelligence (hybrid Money Coach)
+Possible future additions include:
 
-The Insights page now includes an interactive Money Coach:
+- More detailed financial reports.
+- Improved savings recommendations.
+- Additional custom spending categories.
+- Optional secure cloud backup.
+- More personalisation options.
 
-- **Offline mode:** analyses the transactions already saved in this browser and answers common questions about balance, spending categories, savings pace, budget and simple spending estimates. It works without an internet connection and uses transparent calculations/rules rather than claiming to be a generative AI model.
-- **Optional cloud mode:** in `Insights → Ask your Money Coach → Cloud AI settings`, enter an OpenAI-compatible API base URL (normally ending in `/v1`), the model name and an API key, then enable cloud AI. The key is held in page memory only and is not written to LocalStorage. It is cleared when the page is refreshed or closed.
-- Cloud requests send only a compact summary of totals, category aggregates, goal and budget plus the student's question. Transaction notes and the complete transaction list are not sent.
-- A provider must allow browser requests from this app (CORS). If the provider blocks browser requests, use offline mode or set up a private server-side proxy. Never publish a real API key in a public static website or repository; a server-side proxy is the safer approach for a public deployment.
-- If cloud mode is unavailable or fails, the assistant falls back to the offline answer.
+## 12. Credits and Development Tools
 
-The assistant is an educational budgeting aid, not a bank, investment tool or professional financial adviser. Goal progress continues to use the recorded balance (income minus expenses) as an estimate; it is not a separate savings account.
+- HTML, CSS and JavaScript for development.
+- GitHub for source code management.
+- GitHub Pages for hosting.
+- ChatGPT for development assistance and problem-solving.
 
-## Change the display currency
+## 13. IAIB 2026 Submission
 
-Open **Settings → Currency** and choose INR, USD, EUR, GBP, CAD, AUD, SGD, AED or JPY. The preference is saved separately in this browser, so changing it does not erase your transactions, profile, budget or savings goal. Dashboard totals, transaction amounts, savings goals, budget figures, Money Coach summaries and CSV column labels use the selected currency.
+**Project:** MoneyWise — Pocket Money and Savings Tracker
 
-**Important:** This is a display-currency setting, not an exchange-rate converter. Existing numeric amounts are relabelled in the selected currency; MoneyWise does not convert them using live exchange rates. If your records are in Indian rupees, leave INR selected. Choose another currency when your recorded amounts are actually in that currency.
+**Repository:** Add your public GitHub repository link here.
 
-### Aero blue wallpaper
-The interface includes a bundled Windows Aero-inspired blue wallpaper with a slow screensaver-style effect: tiny floating particles drift over the wallpaper, while separate blue glow fields move gently in the background. The particle cycle takes about 96 seconds and the ambient glow cycle about 110 seconds, keeping movement calm rather than distracting. The image is stored locally at `assets/backgrounds/aero-blue-wallpaper.png`, so it works without an internet connection. The animation respects the device's reduced-motion preference and is toned down on smaller screens.
+**Live Website:** Add your deployed website link here.
+
+**Demo Video:** Add your presentation video link here.
+
+---
+
+**MoneyWise — Track Smart. Save Better.**
+
