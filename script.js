@@ -1345,6 +1345,65 @@
 
   window.addEventListener("hashchange", navigate);
 
+
+  /* =====================================
+     AERO THEME SWITCHER
+  ===================================== */
+  const THEME_KEY = "moneywise_theme_v1";
+
+  function applyTheme(theme) {
+    const chosen = theme === "dark" ? "dark" : "light";
+    document.documentElement.dataset.theme = chosen;
+    document.documentElement.style.colorScheme = chosen;
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeMeta) {
+      themeMeta.setAttribute("content", chosen === "dark" ? "#07182c" : "#0878c7");
+    }
+
+    const toggle = $("themeToggle");
+    if (toggle) {
+      toggle.textContent = chosen === "dark" ? "☀ Light mode" : "☾ Dark mode";
+      toggle.setAttribute(
+        "aria-label",
+        chosen === "dark" ? "Switch to light mode" : "Switch to dark mode"
+      );
+      toggle.setAttribute("aria-pressed", String(chosen === "dark"));
+    }
+
+    try {
+      localStorage.setItem(THEME_KEY, chosen);
+    } catch (error) {
+      console.warn("Theme preference could not be saved:", error);
+    }
+  }
+
+  function initThemeSwitcher() {
+    const quickAdd = $("quickAddBtn");
+    if (!quickAdd) return;
+
+    const themeButton = document.createElement("button");
+    themeButton.type = "button";
+    themeButton.id = "themeToggle";
+    themeButton.className = "button button-theme";
+    themeButton.textContent = "☾ Dark mode";
+    themeButton.setAttribute("aria-label", "Switch to dark mode");
+    themeButton.setAttribute("aria-pressed", "false");
+    themeButton.addEventListener("click", () => {
+      const current = document.documentElement.dataset.theme || "light";
+      applyTheme(current === "dark" ? "light" : "dark");
+    });
+
+    quickAdd.parentNode.insertBefore(themeButton, quickAdd);
+
+    let savedTheme = "light";
+    try {
+      savedTheme = localStorage.getItem(THEME_KEY) || "light";
+    } catch (error) {
+      console.warn("Theme preference could not be read:", error);
+    }
+    applyTheme(savedTheme);
+  }
+
   /* =====================================
      START APPLICATION
   ===================================== */
@@ -1370,6 +1429,7 @@
 
   $("entryDate").max = todayISO();
 
+  initThemeSwitcher();
   renderAll();
   navigate();
 
